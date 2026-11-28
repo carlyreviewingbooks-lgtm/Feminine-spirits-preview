@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feminine Spirits Preview</title>
+<style>
+  body { margin: 0; background: #0a0612 url('homepage.jpg') center/cover no-repeat fixed; color: #f5e6c8; font-family: 'Georgia', serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; box-sizing: border-box; }
+  h1 { color: #d4af37; text-align: center; font-size: 2.2rem; text-shadow: 2px 2px 8px rgba(0,0,0,0.7); }
+  .home, .spinner { text-align: center; max-width: 520px; background: rgba(10, 6, 18, 0.78); padding: 30px 25px; border-radius: 20px; border: 2px solid #d4af37; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+  button { background: linear-gradient(145deg, #d4af37, #b8860b); color: #0a0612; border: none; padding: 14px 32px; font-size: 18px; border-radius: 40px; cursor: pointer; margin: 20px; font-weight: bold; }
+  .wheel-container { position: relative; width: 280px; height: 280px; margin: 25px auto; }
+  .wheel { width: 100%; height: 100%; background: url('spinnerfeminine.jpg') center/cover no-repeat; border-radius: 50%; border: 6px solid #d4af37; box-shadow: 0 0 30px rgba(212,175,55,0.6); transition: transform 3.5s cubic-bezier(0.2, 0.8, 0.3, 1); }
+  .wheel.spinning { transform: rotate(1980deg); }
+  .pointer { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 28px solid #d4af37; z-index: 10; }
+  #card { margin-top: 30px; background: rgba(20, 14, 34, 0.92); border: 3px solid #d4af37; border-radius: 16px; padding: 20px; max-width: 420px; }
+  #card img { width: 100%; max-width: 340px; border-radius: 12px; margin-bottom: 15px; border: 2px solid #d4af37; }
+  #spirit-name { font-size: 28px; color: #d4af37; margin: 10px 0; }
+  #meaning { font-size: 16px; line-height: 1.7; text-align: left; white-space: pre-line; }
+  .hidden { display: none; }
+  .intro { font-size: 0.95rem; margin: 15px 0; line-height: 1.5; }
+  .preview { color: #9b59b6; font-weight: bold; font-size: 1.1rem; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="home" id="home">
+  <h1>Feminine Spirits</h1>
+  <div class="wheel-container"><div class="pointer"></div><div class="wheel" id="wheel"></div></div>
+  <p class="intro">The Feminine Spirits from the Kingdom of Countenance, by Carly van Heerden, created in 2020. Please read the PDF to learn more about the Kingdom and its Realms, the Moral Code for Humanity, and meet the spirits themselves. Spin when you are ready to get word from your spirit.</p>
+  <div class="preview">Preview Version</div>
+  <button onclick="startApp()">SPIN</button>
+</div>
+<div class="spinner hidden" id="spinner">
+  <h1>Your Spirit</h1>
+  <button onclick="spin()">SPIN AGAIN</button>
+  <div id="card" class="hidden">
+    <img id="spirit-img" src="" alt="Spirit">
+    <div id="spirit-name"></div>
+    <div id="meaning"></div>
+  </div>
+</div>
+<script>
+const spirits = [
+  { name: "Crone", meaning: "The Crone’s realm surrounds the Kingdom of Countenance. Constantly she watches over the Feminine Spirits, hearing their every request, correcting their every adversity with her Remedial Scepter. As the Ultimate guide to the Spirits, she is eternal and mindful in every moment.\nPower: Ultimate healing\nAnimal Guide: Peacock\nAge: Eternal\nWeaknesses: None\nStrengths: Veracious\nTools: Scepter, Peacock", image: "crone.jpg" },
+  { name: "Queen", meaning: "The Queen resides in the center of the Kingdom of Countenance, the heart of the Kingdom, with her Gardens being a communal gathering locus. While she has authority over the kingdom, she rules with kindness and empathy, advocating against the concept of punishment found in other-worldly kingdoms. Her crown connects her to the eternal spirits of beauty and harmony; a unique piece crafted to represent her power.\nPower: Leadership\nAnimal Guide: Butterfly\nAge: Eternal\nWeaknesses: None\nStrengths: Decision-making\nTools: Crown, Royal scepter, Deer", image: "queen.jpg" },
+  { name: "Attentia", meaning: "Transformation is annual. Attentia observes your transformation, remaining alert to dangers and interference that may filter through from the lower realms with intention of shadowing the pathways to your unmitigated and sublime fate.\nAir Spirit\nStrength: Observation\nWeaknesses: Obsession\nEmblem: Butterfly\nColor: Turquoise", image: "attentia.jpg" },
+  { name: "Confidentia", meaning: "Confidentia is the keeper of secrets. You may tell her your deepest secrets and she will keep them, using her confidence and fiery smile to shun those who may want to discover those secrets to use against you. Confidentia’s fire burns throughout every moment. Those who meet her will feel warm and encouraged, or scorched and hindered, depending on their intentions.\nFire Spirit\nStrengths: Confidence\nWeaknesses: Restlessness\nEmblem: Pure fire\nColor: Amber", image: "confidentia.jpg" },
+  { name: "Wade", meaning: "Wade is the healer of broken hearts. Giving you the opportunity to release painful feelings, she wades her way through the your torrential emotional displays, offering you love and connection without borders, while promising to never leave your side until you are ready to continue alone. Wade is your best friend with benefits, who will carry you through your darkest times.\nWater Spirit\nStrengths: Compassion\nWeaknesses: Clingy\nEmblem: Stream\nColor: Umber", image: "wade.jpg" }
+];
+function startApp() {
+  document.getElementById('wheel').classList.add('spinning');
+  setTimeout(() => {
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('spinner').classList.remove('hidden');
+    spin();
+  }, 3500);
+}
+function spin() {
+  const card = document.getElementById('card');
+  card.classList.add('hidden');
+  setTimeout(() => {
+    const spirit = spirits[Math.floor(Math.random() * spirits.length)];
+    document.getElementById('spirit-img').src = spirit.image;
+    document.getElementById('spirit-name').textContent = spirit.name;
+    document.getElementById('meaning').textContent = spirit.meaning;
+    card.classList.remove('hidden');
+  }, 400);
+}
+</script>
+</body>
+</html>
